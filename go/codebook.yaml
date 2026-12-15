@@ -1,0 +1,12 @@
+required:
+  feature:
+    pagination: "offset/cursor pagination response wrappers (ported from ssac pkg/pagination)"
+    client: "request client description: User-Agent parsing into browser/OS/device (from nisabit mail.ClientInfo)"
+    response: "TANGO HTTP response built in ctx[\"response\"]: kind (JSON, no content, redirect, file), status, body, headers, cookies"
+  type:
+    model: "domain struct (Claim, Ground, Rule, Node, Graph)"
+    engine: "core evaluation logic"
+    util: "shared utility"
+    rule: "individual judgment rule function"
+    interface: "Go interface definition"
+    adapter: "HTTP middleware adapter (net/http)"
