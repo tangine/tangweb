@@ -3,7 +3,6 @@
 package response
 
 import (
-	"fmt"
 	"net/http"
 
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
@@ -16,22 +15,11 @@ import (
 //
 //	{name: "sid"} 로 `response`.`ClearCookie` 한다
 func ClearCookie(ctx toulmin.Context, backing toulmin.Backing) error {
-	name, err := toulmin.Arg[string](ctx, backing, "name")
+	name, s, err := cookieScope(ctx, backing, "ClearCookie")
 	if err != nil {
 		return err
 	}
-	if name == "" {
-		return fmt.Errorf("response: ClearCookie: name is empty")
-	}
-	s, err := optStrings(ctx, backing, "path", "domain")
-	if err != nil {
-		return err
-	}
-	path := s["path"]
-	if path == "" {
-		path = "/"
-	}
-	addCookie(ctx, &http.Cookie{Name: name, Path: path, Domain: s["domain"], MaxAge: -1,
+	addCookie(ctx, &http.Cookie{Name: name, Path: s["path"], Domain: s["domain"], MaxAge: -1,
 		Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode})
 	return nil
 }

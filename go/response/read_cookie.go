@@ -13,14 +13,7 @@ import (
 // domain, max-age, secure and http-only (default true), same-site (default
 // lax). SameSite=None needs Secure.
 func readCookie(ctx toulmin.Context, backing toulmin.Backing) (*http.Cookie, error) {
-	name, err := toulmin.Arg[string](ctx, backing, "name")
-	if err != nil {
-		return nil, err
-	}
-	if name == "" {
-		return nil, fmt.Errorf("response: Cookie: name is empty")
-	}
-	s, err := optStrings(ctx, backing, "value", "path", "domain", "same-site")
+	name, s, err := cookieScope(ctx, backing, "Cookie", "value", "same-site")
 	if err != nil {
 		return nil, err
 	}
@@ -43,10 +36,6 @@ func readCookie(ctx toulmin.Context, backing toulmin.Backing) (*http.Cookie, err
 	if sameSite == http.SameSiteNoneMode && !secure {
 		return nil, fmt.Errorf("response: Cookie: same-site none needs secure")
 	}
-	path := s["path"]
-	if path == "" {
-		path = "/"
-	}
-	return &http.Cookie{Name: name, Value: s["value"], Path: path, Domain: s["domain"], MaxAge: int(maxAge),
+	return &http.Cookie{Name: name, Value: s["value"], Path: s["path"], Domain: s["domain"], MaxAge: int(maxAge),
 		Secure: secure, HttpOnly: httpOnly, SameSite: sameSite}, nil
 }
