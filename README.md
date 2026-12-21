@@ -32,6 +32,10 @@ Go에서 가져올 때는 `github.com/toulminhq/tangoweb/go/client`처럼 패키
 
 `JSON`은 앞에서 설정한 쿠키를 유지하고 `맥락["response"]`에 본문을 기록한다. 호출 뒤에도 업무는 계속된다. Go 호스트는 `response.From(ctx)`로 결과를 읽는다. HTTP 상태가 0이면 호스트가 명세의 성공 상태 코드를 선택한다.
 
+## 기여자
+
+[박준우](https://github.com/park-jun-woo)가 설계와 개발을 주도하고, [OpenAI Codex](https://github.com/codex)가 구현과 문서 작성에 참여했다.
+
 ## 라이선스
 
 [MIT](LICENSE)로 배포한다. 출처와 의존성 고지는 [NOTICE](NOTICE)에 정리했다.
