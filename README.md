@@ -4,7 +4,7 @@ TANGO 업무에서 응답을 구성하고 클라이언트 정보를 요약하는
 
 ## 설치와 확인
 
-Go 1.27.4 기준이다. [go.mod](go/go.mod)의 상대 경로를 유지하도록 같은 상위 폴더에서 다음 명령을 실행한다.
+Go 1.27.5 기준이다. [go.mod](go/go.mod)의 상대 경로를 유지하도록 같은 상위 폴더에서 다음 명령을 실행한다.
 
 ```sh
 git clone https://github.com/toulminhq/toulmin.git
