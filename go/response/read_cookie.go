@@ -6,18 +6,18 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // readCookie reads name (required, non-empty), value, path (default "/"),
 // domain, max-age, secure and http-only (default true), same-site (default
 // lax). SameSite=None needs Secure.
-func readCookie(ctx toulmin.Context, backing toulmin.Backing) (*http.Cookie, error) {
+func readCookie(ctx tangine.Context, backing tangine.Backing) (*http.Cookie, error) {
 	name, s, err := cookieScope(ctx, backing, "Cookie", "value", "same-site")
 	if err != nil {
 		return nil, err
 	}
-	maxAge, err := toulmin.OptArg[int64](ctx, backing, "max-age")
+	maxAge, err := tangine.OptArg[int64](ctx, backing, "max-age")
 	if err != nil {
 		return nil, err
 	}

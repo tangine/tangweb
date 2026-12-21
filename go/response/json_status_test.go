@@ -6,29 +6,29 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestJSONStatus(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	body := map[string]any{"job": "j1"}
-	if err := JSONStatus(ctx, toulmin.Backing{toulmin.InSpec{Name: "status", Value: int64(202)}, toulmin.InSpec{Name: "body", Value: body}}); err != nil {
+	if err := JSONStatus(ctx, tangine.Backing{tangine.InSpec{Name: "status", Value: int64(202)}, tangine.InSpec{Name: "body", Value: body}}); err != nil {
 		t.Fatal(err)
 	}
 	if got, _ := From(ctx); got.Kind != KindJSON || got.Status != 202 || !reflect.DeepEqual(got.Body, body) {
 		t.Fatalf("got %#v", got)
 	}
-	if err := JSONStatus(ctx, toulmin.Backing{toulmin.InSpec{Name: "status", Value: int64(201)}}); err != nil {
+	if err := JSONStatus(ctx, tangine.Backing{tangine.InSpec{Name: "status", Value: int64(201)}}); err != nil {
 		t.Fatal(err)
 	}
 	if got, _ := From(ctx); got.Status != 201 || got.Body == nil || len(got.Body) != 0 {
 		t.Fatalf("no body: got %#v", got)
 	}
-	bad := []toulmin.Backing{
+	bad := []tangine.Backing{
 		nil,
-		{toulmin.InSpec{Name: "status", Value: int64(99)}},
-		{toulmin.InSpec{Name: "status", Value: int64(600)}},
-		{toulmin.InSpec{Name: "status", Value: int64(200)}, toulmin.InSpec{Name: "body", Value: "x"}},
+		{tangine.InSpec{Name: "status", Value: int64(99)}},
+		{tangine.InSpec{Name: "status", Value: int64(600)}},
+		{tangine.InSpec{Name: "status", Value: int64(200)}, tangine.InSpec{Name: "body", Value: "x"}},
 	}
 	for i, s := range bad {
 		if err := JSONStatus(ctx, s); err == nil {

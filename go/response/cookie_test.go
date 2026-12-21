@@ -5,16 +5,16 @@ package response
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestCookie(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	if err := NoContent(ctx, nil); err != nil {
 		t.Fatal(err)
 	}
 	for _, n := range []string{"a", "b"} {
-		if err := Cookie(ctx, toulmin.Backing{toulmin.InSpec{Name: "name", Value: n}}); err != nil {
+		if err := Cookie(ctx, tangine.Backing{tangine.InSpec{Name: "name", Value: n}}); err != nil {
 			t.Fatal(err)
 		}
 	}

@@ -6,22 +6,22 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestReadFileData(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("data", "PDF")
-	in := func(n string, v any) toulmin.InSpec { return toulmin.InSpec{Name: n, Value: v} }
+	in := func(n string, v any) tangine.InSpec { return tangine.InSpec{Name: n, Value: v} }
 	good := map[string]struct {
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    FileData
 	}{
-		"path": {toulmin.Backing{in("path", "/srv/docs/r.pdf")},
+		"path": {tangine.Backing{in("path", "/srv/docs/r.pdf")},
 			FileData{Path: "/srv/docs/r.pdf", Filename: "r.pdf", ContentType: "application/pdf", Disposition: "attachment"}},
-		"content": {toulmin.Backing{toulmin.InSpec{Name: "content", Path: []string{"data"}}, in("filename", "x.unknownext"), in("disposition", "inline")},
+		"content": {tangine.Backing{tangine.InSpec{Name: "content", Path: []string{"data"}}, in("filename", "x.unknownext"), in("disposition", "inline")},
 			FileData{Content: []byte("PDF"), Filename: "x.unknownext", ContentType: "application/octet-stream", Disposition: "inline"}},
-		"set": {toulmin.Backing{in("path", "/a/b"), in("filename", "c.bin"), in("content-type", "text/csv")},
+		"set": {tangine.Backing{in("path", "/a/b"), in("filename", "c.bin"), in("content-type", "text/csv")},
 			FileData{Path: "/a/b", Filename: "c.bin", ContentType: "text/csv", Disposition: "attachment"}},
 	}
 	for name, c := range good {
@@ -30,7 +30,7 @@ func TestReadFileData(t *testing.T) {
 			t.Errorf("%s: got %#v %v", name, got, err)
 		}
 	}
-	bad := []toulmin.Backing{
+	bad := []tangine.Backing{
 		nil,
 		{in("path", "/a"), in("content", "x")},
 		{in("path", 1)},

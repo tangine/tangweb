@@ -6,22 +6,22 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestJSON(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("user", map[string]any{"id": int64(7), "email": "a@b.c"})
-	if err := Header(ctx, toulmin.Backing{toulmin.InSpec{Name: "name", Value: "X-A"}, toulmin.InSpec{Name: "value", Value: "1"}}); err != nil {
+	if err := Header(ctx, tangine.Backing{tangine.InSpec{Name: "name", Value: "X-A"}, tangine.InSpec{Name: "value", Value: "1"}}); err != nil {
 		t.Fatal(err)
 	}
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "user", Path: []string{"user"}},
-		toulmin.InSpec{Name: "id", Path: []string{"user", "id"}},
-		toulmin.InSpec{Name: "access_token", Value: "tok"},
-		toulmin.InSpec{Name: "total", Value: int64(3)},
-		toulmin.InSpec{Name: "missing", Path: []string{"nope"}},
-		toulmin.OutSpec{Name: "x", Path: []string{"x"}},
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "user", Path: []string{"user"}},
+		tangine.InSpec{Name: "id", Path: []string{"user", "id"}},
+		tangine.InSpec{Name: "access_token", Value: "tok"},
+		tangine.InSpec{Name: "total", Value: int64(3)},
+		tangine.InSpec{Name: "missing", Path: []string{"nope"}},
+		tangine.OutSpec{Name: "x", Path: []string{"x"}},
 	}
 	if err := JSON(ctx, backing); err != nil {
 		t.Fatal(err)

@@ -2,9 +2,9 @@
 //ff:what JSON — do: 인자 객체 전체를 JSON 응답 본문으로 맥락["response"] 에 둔다 (상태는 다리가 고름)
 package response
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// JSON is the TANGO success-response do:
+// JSON is the TANGDOWN success-response do:
 //
 //	{user: 맥락["user"]} 로 `response`.`JSON` 한다
 //
@@ -14,10 +14,10 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // response to Kind KindJSON, Status 0 (the host answers with the operation's
 // OpenAPI success status) and that Body, keeping added headers and cookies,
 // and returns nil — it does not stop the workflow. Outputs are ignored.
-func JSON(ctx toulmin.Context, backing toulmin.Backing) error {
+func JSON(ctx tangine.Context, backing tangine.Backing) error {
 	body := map[string]any{}
 	for _, sp := range backing {
-		in, ok := sp.(toulmin.InSpec)
+		in, ok := sp.(tangine.InSpec)
 		if !ok {
 			continue
 		}

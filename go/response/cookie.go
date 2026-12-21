@@ -2,7 +2,7 @@
 //ff:what Cookie — do: Set-Cookie 하나를 더한다 (기본 HttpOnly·Secure·SameSite=Lax·Path=/)
 package response
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // Cookie adds a Set-Cookie to the response, kept whatever response-kind do
 // runs before or after:
@@ -12,10 +12,10 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // Inputs: name (string, required), value (string), max-age (int64 seconds;
 // 0 or missing = session cookie, negative = delete — see ClearCookie), path
 // (default "/"), domain (default host-only), secure and http-only (bool,
-// default true — TANGO has no bool literal, so turning one off reads a bool
+// default true — TANGDOWN has no bool literal, so turning one off reads a bool
 // from ctx), same-site ("lax" default, "strict", "none"; none needs secure).
-// Defaults follow tangoauth auth's session cookies.
-func Cookie(ctx toulmin.Context, backing toulmin.Backing) error {
+// Defaults follow tangauth auth's session cookies.
+func Cookie(ctx tangine.Context, backing tangine.Backing) error {
 	c, err := readCookie(ctx, backing)
 	if err != nil {
 		return err

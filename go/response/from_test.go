@@ -5,11 +5,11 @@ package response
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestFrom(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	if _, ok := From(ctx); ok {
 		t.Fatal("empty ctx: want false")
 	}

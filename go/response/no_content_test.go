@@ -5,15 +5,15 @@ package response
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestNoContent(t *testing.T) {
-	ctx := toulmin.NewContext()
-	if err := Cookie(ctx, toulmin.Backing{toulmin.InSpec{Name: "name", Value: "a"}}); err != nil {
+	ctx := tangine.NewContext()
+	if err := Cookie(ctx, tangine.Backing{tangine.InSpec{Name: "name", Value: "a"}}); err != nil {
 		t.Fatal(err)
 	}
-	if err := JSON(ctx, toulmin.Backing{toulmin.InSpec{Name: "x", Value: "1"}}); err != nil {
+	if err := JSON(ctx, tangine.Backing{tangine.InSpec{Name: "x", Value: "1"}}); err != nil {
 		t.Fatal(err)
 	}
 	if err := NoContent(ctx, nil); err != nil {

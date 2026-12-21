@@ -5,7 +5,7 @@ package client
 import (
 	"strings"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // Describe is a do: it describes the requesting client for session and
@@ -20,12 +20,12 @@ import (
 //
 // It only recognises common browsers and systems (for a user to tell their
 // own devices apart, not exact device identification) and does no GeoIP.
-func Describe(ctx toulmin.Context, backing toulmin.Backing) error {
-	ip, err := toulmin.OptArg[string](ctx, backing, "ip")
+func Describe(ctx tangine.Context, backing tangine.Backing) error {
+	ip, err := tangine.OptArg[string](ctx, backing, "ip")
 	if err != nil {
 		return err
 	}
-	ua, err := toulmin.OptArg[string](ctx, backing, "user-agent")
+	ua, err := tangine.OptArg[string](ctx, backing, "user-agent")
 	if err != nil {
 		return err
 	}

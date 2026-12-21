@@ -2,14 +2,14 @@
 //ff:what optStrings — reads optional string inputs by name (missing → "")
 package response
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// optStrings reads each named optional string input (toulmin.OptArg); the
+// optStrings reads each named optional string input (tangine.OptArg); the
 // first input of another type is an error.
-func optStrings(ctx toulmin.Context, backing toulmin.Backing, names ...string) (map[string]string, error) {
+func optStrings(ctx tangine.Context, backing tangine.Backing, names ...string) (map[string]string, error) {
 	out := make(map[string]string, len(names))
 	for _, name := range names {
-		v, err := toulmin.OptArg[string](ctx, backing, name)
+		v, err := tangine.OptArg[string](ctx, backing, name)
 		if err != nil {
 			return nil, err
 		}

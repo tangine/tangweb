@@ -5,7 +5,7 @@ package response
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasDotDot(t *testing.T) {
@@ -25,7 +25,7 @@ func TestHasDotDot(t *testing.T) {
 		if got := hasDotDot(c.path); got != c.bad {
 			t.Errorf("hasDotDot(%q) = %v", c.path, got)
 		}
-		err := File(toulmin.NewContext(), toulmin.Backing{toulmin.InSpec{Name: "path", Value: c.path}})
+		err := File(tangine.NewContext(), tangine.Backing{tangine.InSpec{Name: "path", Value: c.path}})
 		if (err != nil) != c.bad {
 			t.Errorf("File(%q): %v", c.path, err)
 		}

@@ -5,18 +5,18 @@ package response
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestOptBool(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	if v, err := optBool(ctx, nil, "s", true); !v || err != nil {
 		t.Fatalf("missing: %v %v", v, err)
 	}
-	if v, err := optBool(ctx, toulmin.Backing{toulmin.InSpec{Name: "s", Value: false}}, "s", true); v || err != nil {
+	if v, err := optBool(ctx, tangine.Backing{tangine.InSpec{Name: "s", Value: false}}, "s", true); v || err != nil {
 		t.Fatalf("false: %v %v", v, err)
 	}
-	if _, err := optBool(ctx, toulmin.Backing{toulmin.InSpec{Name: "s", Value: "no"}}, "s", true); err == nil {
+	if _, err := optBool(ctx, tangine.Backing{tangine.InSpec{Name: "s", Value: "no"}}, "s", true); err == nil {
 		t.Fatal("want type error")
 	}
 }

@@ -5,12 +5,12 @@ package response
 import (
 	"net/http"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // NoContent answers 204 No Content (Kind KindNoContent), keeping added
 // headers and cookies. It takes no inputs.
-func NoContent(ctx toulmin.Context, _ toulmin.Backing) error {
+func NoContent(ctx tangine.Context, _ tangine.Backing) error {
 	setKind(ctx, Value{Kind: KindNoContent, Status: http.StatusNoContent})
 	return nil
 }

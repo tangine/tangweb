@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestAddCookie(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	addCookie(ctx, &http.Cookie{Name: "a"})
 	before, _ := From(ctx)
 	addCookie(ctx, &http.Cookie{Name: "b"})

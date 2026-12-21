@@ -5,7 +5,7 @@ package response
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // JSONStatus is JSON with an explicit status, for an operation with more than
@@ -16,15 +16,15 @@ import (
 // Inputs: status (int64, 100–599, required) and body (map[string]any,
 // optional — missing or nil is the empty object). The status lives outside
 // the body, so no body field name is reserved.
-func JSONStatus(ctx toulmin.Context, backing toulmin.Backing) error {
-	status, err := toulmin.Arg[int64](ctx, backing, "status")
+func JSONStatus(ctx tangine.Context, backing tangine.Backing) error {
+	status, err := tangine.Arg[int64](ctx, backing, "status")
 	if err != nil {
 		return err
 	}
 	if status < 100 || status > 599 {
 		return fmt.Errorf("response: JSONStatus: status %d is not an HTTP status", status)
 	}
-	body, err := toulmin.OptArg[map[string]any](ctx, backing, "body")
+	body, err := tangine.OptArg[map[string]any](ctx, backing, "body")
 	if err != nil {
 		return err
 	}

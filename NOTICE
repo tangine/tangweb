@@ -1,4 +1,4 @@
-tangoweb
+tangweb
 Copyright (c) 2026 park-jun-woo
 
 This product is licensed under the MIT License. See the LICENSE file for the
@@ -9,15 +9,15 @@ The Go modules below are dependencies. Their licenses remain separate.
 ================================================================================
 
 --------------------------------------------------------------------------------
-Go (module: github.com/toulminhq/tangoweb/go)
+Go (module: github.com/tangine/tangweb/go)
 --------------------------------------------------------------------------------
 The following third-party modules are imported directly by the library code.
 Their transitive dependencies are distributed under their own licenses.
 
-* github.com/toulminhq/toulmin/go  (toulmin engine core)
+* github.com/tangine/tangine/go  (tangine engine core)
     License:     MIT
     Copyright:   Copyright (c) 2026 park-jun-woo
-    URL:         https://github.com/toulminhq/toulmin
+    URL:         https://github.com/tangine/tangine
 
 Source lineage (see go/codebook.yaml)
 pagination traces back to ssac. Client description draws on nisabit.

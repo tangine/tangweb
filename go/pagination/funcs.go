@@ -1,9 +1,9 @@
 //ff:type feature=pagination type=model
-//ff:what Funcs — the pagination package's TANGO-callable functions (none)
+//ff:what Funcs — the pagination package's TANGDOWN-callable functions (none)
 package pagination
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package.
+// Funcs lists the functions TANGDOWN documents may call from this package.
 // The package has no rule or do functions.
-var Funcs = toulmin.Registry{}
+var Funcs = tangine.Registry{}

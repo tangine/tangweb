@@ -5,12 +5,12 @@ package response
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestFile(t *testing.T) {
-	ctx := toulmin.NewContext()
-	backing := toulmin.Backing{toulmin.InSpec{Name: "content", Value: "hi"}, toulmin.InSpec{Name: "filename", Value: "a.txt"}}
+	ctx := tangine.NewContext()
+	backing := tangine.Backing{tangine.InSpec{Name: "content", Value: "hi"}, tangine.InSpec{Name: "filename", Value: "a.txt"}}
 	if err := File(ctx, backing); err != nil {
 		t.Fatal(err)
 	}

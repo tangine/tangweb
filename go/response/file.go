@@ -2,7 +2,7 @@
 //ff:what File — do: 파일을 내려받기(attachment)·바로 보기(inline) 응답으로 (경로 또는 내용)
 package response
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // File answers a file (Kind KindFile, Status 0 = OpenAPI success status):
 //
@@ -14,7 +14,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // (default: base of path), content-type (default: by filename extension,
 // else application/octet-stream), disposition ("attachment" default or
 // "inline"). See FileData.
-func File(ctx toulmin.Context, backing toulmin.Backing) error {
+func File(ctx tangine.Context, backing tangine.Backing) error {
 	f, err := readFileData(ctx, backing)
 	if err != nil {
 		return err

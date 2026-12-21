@@ -6,16 +6,16 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestOptStrings(t *testing.T) {
-	ctx := toulmin.NewContext()
-	got, err := optStrings(ctx, toulmin.Backing{toulmin.InSpec{Name: "a", Value: "x"}}, "a", "b")
+	ctx := tangine.NewContext()
+	got, err := optStrings(ctx, tangine.Backing{tangine.InSpec{Name: "a", Value: "x"}}, "a", "b")
 	if err != nil || !reflect.DeepEqual(got, map[string]string{"a": "x", "b": ""}) {
 		t.Fatalf("got %v %v", got, err)
 	}
-	if _, err := optStrings(ctx, toulmin.Backing{toulmin.InSpec{Name: "a", Value: 1}}, "a"); err == nil {
+	if _, err := optStrings(ctx, tangine.Backing{tangine.InSpec{Name: "a", Value: 1}}, "a"); err == nil {
 		t.Fatal("want type error")
 	}
 }

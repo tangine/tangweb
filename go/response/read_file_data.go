@@ -6,14 +6,14 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // readFileData reads path or content (exactly one), filename (default: base
 // of path), content-type (default: contentTypeOf(filename)) and disposition
 // ("attachment" default, or "inline"). A path with a ".." element is an
 // error, so a path built from request data cannot climb out of its directory.
-func readFileData(ctx toulmin.Context, backing toulmin.Backing) (FileData, error) {
+func readFileData(ctx tangine.Context, backing tangine.Backing) (FileData, error) {
 	s, err := optStrings(ctx, backing, "path", "content", "filename", "content-type", "disposition")
 	if err != nil {
 		return FileData{}, err

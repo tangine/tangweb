@@ -7,15 +7,15 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestClearCookie(t *testing.T) {
-	ctx := toulmin.NewContext()
-	if err := ClearCookie(ctx, toulmin.Backing{toulmin.InSpec{Name: "name", Value: "sid"}}); err != nil {
+	ctx := tangine.NewContext()
+	if err := ClearCookie(ctx, tangine.Backing{tangine.InSpec{Name: "name", Value: "sid"}}); err != nil {
 		t.Fatal(err)
 	}
-	if err := ClearCookie(ctx, toulmin.Backing{toulmin.InSpec{Name: "name", Value: "r"}, toulmin.InSpec{Name: "path", Value: "/auth"}, toulmin.InSpec{Name: "domain", Value: "ex.com"}}); err != nil {
+	if err := ClearCookie(ctx, tangine.Backing{tangine.InSpec{Name: "name", Value: "r"}, tangine.InSpec{Name: "path", Value: "/auth"}, tangine.InSpec{Name: "domain", Value: "ex.com"}}); err != nil {
 		t.Fatal(err)
 	}
 	got, _ := From(ctx)
@@ -26,7 +26,7 @@ func TestClearCookie(t *testing.T) {
 	if !reflect.DeepEqual(got.Cookies, want) || got.Kind != "" {
 		t.Fatalf("got %#v", got)
 	}
-	bad := []toulmin.Backing{nil, {toulmin.InSpec{Name: "name", Value: ""}}, {toulmin.InSpec{Name: "name", Value: "a"}, toulmin.InSpec{Name: "path", Value: 1}}}
+	bad := []tangine.Backing{nil, {tangine.InSpec{Name: "name", Value: ""}}, {tangine.InSpec{Name: "name", Value: "a"}, tangine.InSpec{Name: "path", Value: 1}}}
 	for i, s := range bad {
 		if err := ClearCookie(ctx, s); err == nil {
 			t.Errorf("bad %d: want error", i)

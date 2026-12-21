@@ -5,29 +5,29 @@ package response
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestRedirect(t *testing.T) {
-	ctx := toulmin.NewContext()
-	loc := toulmin.InSpec{Name: "location", Value: "/home"}
-	if err := Redirect(ctx, toulmin.Backing{loc}); err != nil {
+	ctx := tangine.NewContext()
+	loc := tangine.InSpec{Name: "location", Value: "/home"}
+	if err := Redirect(ctx, tangine.Backing{loc}); err != nil {
 		t.Fatal(err)
 	}
 	if got, _ := From(ctx); got.Kind != KindRedirect || got.Status != 302 || got.Location != "/home" {
 		t.Fatalf("got %#v", got)
 	}
-	if err := Redirect(ctx, toulmin.Backing{loc, toulmin.InSpec{Name: "status", Value: int64(303)}}); err != nil {
+	if err := Redirect(ctx, tangine.Backing{loc, tangine.InSpec{Name: "status", Value: int64(303)}}); err != nil {
 		t.Fatal(err)
 	}
 	if got, _ := From(ctx); got.Status != 303 {
 		t.Fatalf("got %#v", got)
 	}
-	bad := []toulmin.Backing{
+	bad := []tangine.Backing{
 		nil,
-		{toulmin.InSpec{Name: "location", Value: ""}},
-		{loc, toulmin.InSpec{Name: "status", Value: "x"}},
-		{loc, toulmin.InSpec{Name: "status", Value: int64(200)}},
+		{tangine.InSpec{Name: "location", Value: ""}},
+		{loc, tangine.InSpec{Name: "status", Value: "x"}},
+		{loc, tangine.InSpec{Name: "status", Value: int64(200)}},
 	}
 	for i, s := range bad {
 		if err := Redirect(ctx, s); err == nil {

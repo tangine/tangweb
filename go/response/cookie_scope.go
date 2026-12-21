@@ -5,11 +5,11 @@ package response
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func cookieScope(ctx toulmin.Context, backing toulmin.Backing, op string, keys ...string) (string, map[string]string, error) {
-	name, err := toulmin.Arg[string](ctx, backing, "name")
+func cookieScope(ctx tangine.Context, backing tangine.Backing, op string, keys ...string) (string, map[string]string, error) {
+	name, err := tangine.Arg[string](ctx, backing, "name")
 	if err != nil {
 		return "", nil, err
 	}

@@ -1,6 +1,6 @@
 # response
 
-TANGO 업무가 만드는 HTTP 응답. do 함수들이 예약 맥락 키 `"response"`에 `response.Value` 하나를 쌓고, 호스트(yongol 다리)가 업무 실행 뒤 `response.From(ctx)`로 꺼내 응답한다. 레거시 yongol `@response { user: user }`는 `{user: 맥락["user"]} 로 `response`.`JSON` 한다`와 1:1이다.
+TANGDOWN 업무가 만드는 HTTP 응답. do 함수들이 예약 맥락 키 `"response"`에 `response.Value` 하나를 쌓고, 호스트(yongol 다리)가 업무 실행 뒤 `response.From(ctx)`로 꺼내 응답한다. 레거시 yongol `@response { user: user }`는 `{user: 맥락["user"]} 로 `response`.`JSON` 한다`와 1:1이다.
 
 ## 값 (`Value`)
 
@@ -24,7 +24,7 @@ type FileData struct {
 }
 ```
 
-- `From(ctx toulmin.Context) (Value, bool)` — 꺼내기. 응답 do를 하나도 안 불렀으면 `false`.
+- `From(ctx tangine.Context) (Value, bool)` — 꺼내기. 응답 do를 하나도 안 불렀으면 `false`.
 - **종류 do**(`JSON`, `JSONStatus`, `NoContent`, `Redirect`, `File`)는 `Kind`를 정하고 `Status`·`Body`·`Location`·`File`을 새로 채운다(마지막에 부른 것이 이긴다). `Headers`·`Cookies`는 그대로 둔다.
 - **덧붙는 do**(`Header`, `Cookie`, `ClearCookie`)는 `Headers`·`Cookies`에 더하기만 한다. 종류 do 앞에서 부르든 뒤에서 부르든 남는다.
 - 모든 do는 업무를 멈추지 않는다(성공이면 `nil`). 입력이 틀리면 error로 업무가 멈춘다. 거절(4xx)은 `errors.Response`가 맡는다.
@@ -43,9 +43,9 @@ type FileData struct {
 | `ClearCookie` | do | `name` (필수), `path`, `domain` | 쿠키 지우기 (Max-Age=0) |
 | `Header` | do | `name`, `value` (필수) | 응답 헤더 더하기 (`Add`) |
 
-- `JSON`: 인자 이름이 그대로 응답 필드 이름이다. 이름은 op마다 다르므로 Usage `in:`이 와일드카드이고 tango은 인자 이름을 대조하지 않는다. 맥락에 없는 참조는 `nil`(JSON `null`), 출력 블록은 무시한다.
+- `JSON`: 인자 이름이 그대로 응답 필드 이름이다. 이름은 op마다 다르므로 Usage `in:`이 와일드카드이고 tangdown은 인자 이름을 대조하지 않는다. 맥락에 없는 참조는 `nil`(JSON `null`), 출력 블록은 무시한다.
 - `JSONStatus`: 상태가 본문 밖 입력이므로 본문 필드 이름을 예약하지 않는다.
-- `Cookie` 기본값은 tangoauth `auth` 세션 쿠키와 같다: `Path=/`, `Secure`, `HttpOnly`, `SameSite=Lax`, Domain 없음(host-only). `max-age` 0·없음은 세션 쿠키, 음수는 삭제. `same-site`는 `lax`·`strict`·`none`(대소문자 무시)이고 `none`은 `secure`가 필요하다. TANGO에는 불·음수 리터럴이 없으므로 `secure`·`http-only`를 끄려면 맥락의 bool을 넘기고, 지우기는 `ClearCookie`를 쓴다.
+- `Cookie` 기본값은 tangauth `auth` 세션 쿠키와 같다: `Path=/`, `Secure`, `HttpOnly`, `SameSite=Lax`, Domain 없음(host-only). `max-age` 0·없음은 세션 쿠키, 음수는 삭제. `same-site`는 `lax`·`strict`·`none`(대소문자 무시)이고 `none`은 `secure`가 필요하다. TANGDOWN에는 불·음수 리터럴이 없으므로 `secure`·`http-only`를 끄려면 맥락의 bool을 넘기고, 지우기는 `ClearCookie`를 쓴다.
 - `ClearCookie`: 브라우저는 이름·path·domain으로 쿠키를 찾으므로 설정할 때와 같은 `path`·`domain`을 준다.
 
 ```markdown

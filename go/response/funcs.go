@@ -1,12 +1,12 @@
 //ff:type feature=response type=model
-//ff:what Funcs — the response package's TANGO-callable functions (JSON, JSONStatus, NoContent, Redirect, File, Cookie, ClearCookie, Header)
+//ff:what Funcs — the response package's TANGDOWN-callable functions (JSON, JSONStatus, NoContent, Redirect, File, Cookie, ClearCookie, Header)
 package response
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package. JSON
+// Funcs lists the functions TANGDOWN documents may call from this package. JSON
 // takes any input names (the `in:` wildcard): they are the response fields.
-var Funcs = toulmin.Registry{
+var Funcs = tangine.Registry{
 	"JSON": {Fn: JSON, Usage: `
 in:
   "*": any

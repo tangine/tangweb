@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSetKind(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("response", Value{Kind: KindJSON, Body: map[string]any{"a": 1}, Headers: http.Header{"X": {"1"}}, Cookies: []*http.Cookie{{Name: "c"}}})
 	setKind(ctx, Value{Kind: KindNoContent, Status: 204})
 	got, _ := From(ctx)

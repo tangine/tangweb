@@ -1,11 +1,11 @@
 //ff:type feature=client type=model
-//ff:what Funcs — the client package's TANGO-callable functions (Describe)
+//ff:what Funcs — the client package's TANGDOWN-callable functions (Describe)
 package client
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package.
-var Funcs = toulmin.Registry{
+// Funcs lists the functions TANGDOWN documents may call from this package.
+var Funcs = tangine.Registry{
 	"Describe": {Fn: Describe, Usage: `
 in:
   ip: string

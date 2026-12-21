@@ -5,7 +5,7 @@ package response
 import (
 	"net/http"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // ClearCookie adds a Set-Cookie that deletes the cookie name (MaxAge -1,
@@ -14,7 +14,7 @@ import (
 // Secure, HttpOnly and SameSite=Lax as Cookie's defaults.
 //
 //	{name: "sid"} 로 `response`.`ClearCookie` 한다
-func ClearCookie(ctx toulmin.Context, backing toulmin.Backing) error {
+func ClearCookie(ctx tangine.Context, backing tangine.Backing) error {
 	name, s, err := cookieScope(ctx, backing, "ClearCookie")
 	if err != nil {
 		return err

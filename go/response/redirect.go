@@ -6,22 +6,22 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // Redirect answers a redirect to location (string, required, non-empty) with
 // status (int64, optional: 301, 302, 303, 307 or 308; default 302):
 //
 //	{location: 맥락["url"], status: 303} 로 `response`.`Redirect` 한다
-func Redirect(ctx toulmin.Context, backing toulmin.Backing) error {
-	location, err := toulmin.Arg[string](ctx, backing, "location")
+func Redirect(ctx tangine.Context, backing tangine.Backing) error {
+	location, err := tangine.Arg[string](ctx, backing, "location")
 	if err != nil {
 		return err
 	}
 	if location == "" {
 		return fmt.Errorf("response: Redirect: location is empty")
 	}
-	status, err := toulmin.OptArg[int64](ctx, backing, "status")
+	status, err := tangine.OptArg[int64](ctx, backing, "status")
 	if err != nil {
 		return err
 	}

@@ -1,21 +1,21 @@
-# tangoweb
+# tangweb
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangoweb/releases)
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangweb/releases)
 
-TANGO 업무에서 응답을 구성하고 클라이언트 정보를 요약하는 Go 라이브러리다. 서버나 CLI에서 호스트가 결과를 읽어 전송한다.
+TANGDOWN 업무에서 응답을 구성하고 클라이언트 정보를 요약하는 Go 라이브러리다. 서버나 CLI에서 호스트가 결과를 읽어 전송한다.
 
 ## 설치와 확인
 
 Go 1.27.5 기준이다. [go.mod](go/go.mod)의 상대 경로를 유지하도록 같은 상위 폴더에서 다음 명령을 실행한다.
 
 ```sh
-git clone https://github.com/toulminhq/toulmin.git
-git clone https://github.com/toulminhq/tangoweb.git
-cd tangoweb/go
+git clone https://github.com/tangine/tangine.git
+git clone https://github.com/tangine/tangweb.git
+cd tangweb/go
 GOWORK=off go test ./client ./response -run '^Test(JSON|Describe)$'
 ```
 
-Go에서 가져올 때는 `github.com/toulminhq/tangoweb/go/client`처럼 패키지까지 지정한다. 다른 프로젝트에서 로컬 판본을 사용할 때는 호스트의 Go 워크스페이스에 각 저장소의 `go` 디렉터리를 등록한다. 예제 문서의 `tangostd/…`는 TANGO 참조 이름이다.
+Go에서 가져올 때는 `github.com/tangine/tangweb/go/client`처럼 패키지까지 지정한다. 다른 프로젝트에서 로컬 판본을 사용할 때는 호스트의 Go 워크스페이스에 각 저장소의 `go` 디렉터리를 등록한다. 예제 문서의 `tangstd/…`는 TANGDOWN 참조 이름이다.
 
 ## 패키지
 
@@ -25,7 +25,7 @@ Go에서 가져올 때는 `github.com/toulminhq/tangoweb/go/client`처럼 패키
 
 ## 사용 예
 
-[로그아웃 응답](tango/webdemo/Logout.tango.md)은 서버의 세션 폐기를 마친 뒤 호출한다.
+[로그아웃 응답](tangdown/webdemo/Logout.tangdown.md)은 서버의 세션 폐기를 마친 뒤 호출한다.
 
 ```markdown
 1. {name: "sid"} 로 `response`.`ClearCookie` 한다
