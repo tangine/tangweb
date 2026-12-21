@@ -1,5 +1,7 @@
 # tangoweb
 
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangoweb/releases)
+
 TANGO 업무에서 응답을 구성하고 클라이언트 정보를 요약하는 Go 라이브러리다. 서버나 CLI에서 호스트가 결과를 읽어 전송한다.
 
 ## 설치와 확인
