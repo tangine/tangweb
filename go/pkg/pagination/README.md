@@ -77,7 +77,7 @@ type PostModel interface {
 ### Go 직접 호출
 
 ```go
-import "github.com/tangine/tangweb/go/pagination"
+import "github.com/tangine/tangweb/go/pkg/pagination"
 
 page := &pagination.Page[Course]{
     Items: courses,
