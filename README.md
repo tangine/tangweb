@@ -12,16 +12,16 @@ Go 1.27.5 기준이다. [go.mod](go/go.mod)의 상대 경로를 유지하도록 
 git clone https://github.com/tangine/tangine.git
 git clone https://github.com/tangine/tangweb.git
 cd tangweb/go
-GOWORK=off go test ./client ./response -run '^Test(JSON|Describe)$'
+GOWORK=off go test ./pkg/client ./pkg/response -run '^Test(JSON|Describe)$'
 ```
 
 Go에서 가져올 때는 `github.com/tangine/tangweb/go/pkg/client`처럼 패키지까지 지정한다. 다른 프로젝트에서 로컬 판본을 사용할 때는 호스트의 Go 워크스페이스에 각 저장소의 `go` 디렉터리를 등록한다. 예제 문서의 `tangstd/…`는 TANGDOWN 참조 이름이다.
 
 ## 패키지
 
-- [response](go/response/README.md)는 JSON, 본문 없는 응답, 리다이렉트, 파일, 헤더와 쿠키를 처리한다.
-- [client](go/client/README.md)의 `Describe`는 IP와 User-Agent를 바탕으로 브라우저, 운영체제, 기기 정보를 요약한다. 이 값만으로 사용자를 인증할 수 없다.
-- [pagination](go/pagination/README.md)은 오프셋 방식의 `Page[T]`와 커서 방식의 `Cursor[T]` 응답 타입을 제공한다. 조회는 호출자가 담당한다.
+- [response](go/pkg/response/README.md)는 JSON, 본문 없는 응답, 리다이렉트, 파일, 헤더와 쿠키를 처리한다.
+- [client](go/pkg/client/README.md)의 `Describe`는 IP와 User-Agent를 바탕으로 브라우저, 운영체제, 기기 정보를 요약한다. 이 값만으로 사용자를 인증할 수 없다.
+- [pagination](go/pkg/pagination/README.md)은 오프셋 방식의 `Page[T]`와 커서 방식의 `Cursor[T]` 응답 타입을 제공한다. 조회는 호출자가 담당한다.
 
 ## 사용 예
 
